@@ -1,0 +1,3056 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Книжковий Рай — Інтерактивний конструктор сайту</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;600;700&family=Lora:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      --font-headline: 'Nunito', 'DM Sans', sans-serif;
+      --font-body: 'Nunito', 'DM Sans', sans-serif;
+      --font-label: 'Nunito', 'DM Sans', sans-serif;
+      --font-code: 'JetBrains Mono', monospace;
+
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-soft: 0 8px 24px rgb(46 26 40 / 0.08);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 2. Shared semantic & focus tokens */
+      --positive: #15803d;
+      --positive-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --error-soft: #fee2e2;
+      --focus: #c2207f;
+
+      /* 3. Type scale (Focused Tool) */
+      --display-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.2rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* 4. Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* 5. Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* 6. Code drawer & Textbook Preview default tokens */
+      --code-bg: #24192b;
+      --code-surface: #2f2138;
+      --code-text: #f8effa;
+      --code-tag: #ff7ec9;
+      --code-attr: #8be0ff;
+      --code-val: #c9f7b0;
+
+      /* Textbook "Книжковий Рай" live preview tokens (mutable via JS on preview root) */
+      --kp-main-bg: #556b2f;
+      --kp-accent: #4d7c4d;
+      --kp-accent-raw: #8fbc8f;
+      --kp-footer-bg: #2f4f4f;
+      --kp-body-bg: #eaeaea;
+      --kp-third-bg: #f5f5f5;
+      --kp-white: #ffffff;
+      --kp-text: #333333;
+      --kp-muted: #595959;
+      --kp-footer-text-soft: #b8e0b8;
+      --kp-highlight-ring: rgba(194, 32, 127, 0.85);
+      --kp-font-heading: 'Lora', serif;
+      --kp-font-body: 'Roboto', sans-serif;
+
+      /* Preset swatch preview tokens */
+      --swatch-olive-1: #556b2f;
+      --swatch-olive-2: #8fbc8f;
+      --swatch-olive-3: #2f4f4f;
+
+      --swatch-amber-1: #9a3412;
+      --swatch-amber-2: #d97706;
+      --swatch-amber-3: #431407;
+
+      --swatch-indigo-1: #312e81;
+      --swatch-indigo-2: #0284c7;
+      --swatch-indigo-3: #1e1b4b;
+
+      --swatch-berry-1: #831843;
+      --swatch-berry-2: #c2207f;
+      --swatch-berry-3: #4a044e;
+
+      /* Book cover SVG tokens */
+      --cover-1: #556b2f;
+      --cover-2: #7c52aa;
+      --cover-3: #0077a8;
+      --cover-4: #c25900;
+      --cover-5: #b8326a;
+      --cover-6: #2f4f4f;
+      --paper-cream: #fffdf5;
+      --wood-warm: #a66e38;
+      --wood-dark: #6e4422;
+      --leaf-bright: #8fbc8f;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* App Wrapper */
+    .app-shell {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Studio Header */
+    .studio-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-pill.grape {
+      background: var(--surface-container);
+      color: var(--secondary);
+      border: 2px solid var(--outline-variant);
+    }
+
+    .studio-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+    }
+
+    .studio-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .studio-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 62ch;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .progress-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 210px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .progress-count {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      font-size: var(--body-size);
+      font-weight: 900;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-weight: 800;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+    }
+
+    .btn-soft.armed {
+      background: var(--error-soft);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    /* Mobile Mode Switcher (hidden on desktop) */
+    .mobile-mode-bar {
+      display: none;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs);
+      box-shadow: var(--shadow-grape);
+      gap: var(--space-xs);
+    }
+
+    .mobile-mode-btn {
+      flex: 1;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 800;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .mobile-mode-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Main Split-View Grid */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .studio-grid * { min-width: 0; }
+
+    /* Left Pane: Controls & Hints */
+    .controls-pane {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .step-nav-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-sm);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .step-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 52px;
+      padding: var(--space-xs);
+      border: 2px solid transparent;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .step-pill:hover { transform: translateY(-2px); }
+
+    .step-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .step-pill.done:not(.active) {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .step-num {
+      font-size: 0.7rem;
+      opacity: 0.88;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .editor-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .editor-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .editor-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .editor-sub {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Form Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tag-chip {
+      font-family: var(--font-code);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    .studio-input,
+    .studio-textarea,
+    .studio-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 600;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .studio-textarea {
+      border-radius: var(--rounded);
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .studio-input:focus,
+    .studio-textarea:focus,
+    .studio-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Dual slider + number row */
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 82px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .studio-range {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 8px;
+    }
+
+    .studio-number {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Choice chips (logos, illustrations, palettes) */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 76px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-btn:hover { transform: translateY(-2px); }
+
+    .choice-btn.active {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+      color: var(--primary);
+    }
+
+    /* Book Tabs inside Step 3 */
+    .book-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .book-tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .book-tab-btn:hover { transform: var(--pop-scale); }
+
+    .book-tab-btn.active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .color-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .color-dot-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      border: 3px solid var(--surface-container-low);
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+
+    .color-dot-btn:hover { transform: scale(1.1); }
+    .color-dot-btn.active {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+      transform: scale(1.08);
+    }
+
+    .dot-c1 { background: var(--cover-1); }
+    .dot-c2 { background: var(--cover-2); }
+    .dot-c3 { background: var(--cover-3); }
+    .dot-c4 { background: var(--cover-4); }
+    .dot-c5 { background: var(--cover-5); }
+    .dot-c6 { background: var(--cover-6); }
+
+    /* Palette Preset Swatches */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .swatch-row {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .swatch-circle {
+      width: 16px;
+      height: 16px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+    }
+    .sw-textbook-1 { background: var(--swatch-olive-1); }
+    .sw-textbook-2 { background: var(--swatch-olive-2); }
+    .sw-textbook-3 { background: var(--swatch-olive-3); }
+    .sw-amber-1 { background: var(--swatch-amber-1); }
+    .sw-amber-2 { background: var(--swatch-amber-2); }
+    .sw-amber-3 { background: var(--swatch-amber-3); }
+    .sw-indigo-1 { background: var(--swatch-indigo-1); }
+    .sw-indigo-2 { background: var(--swatch-indigo-2); }
+    .sw-indigo-3 { background: var(--swatch-indigo-3); }
+    .sw-berry-1 { background: var(--swatch-berry-1); }
+    .sw-berry-2 { background: var(--swatch-berry-2); }
+    .sw-berry-3 { background: var(--swatch-berry-3); }
+
+    /* Hint Card (HTML & CSS Tutor) */
+    .hint-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .hint-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .hint-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .hint-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      font-size: 0.92rem;
+    }
+
+    .hint-list code {
+      font-family: var(--font-code);
+      font-size: 0.82rem;
+      background: var(--surface-container);
+      color: var(--primary);
+      padding: 1px 6px;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+    }
+
+    .mini-snippet {
+      margin: 0;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: var(--font-code);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .step-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+
+    .step-nav-arrows {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Quiz inside Step 5 */
+    .quiz-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-q {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-q-title {
+      margin: 0;
+      font-weight: 800;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .quiz-opt {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-bounce), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover { transform: translateX(3px); }
+    .quiz-opt.correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-opt.wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      margin: 0;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Right Pane: Live Preview & Code View */
+    .preview-pane {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .preview-toolbar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .tab-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+
+    .tab-pill {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .toggle-chip.active {
+      border-color: var(--secondary);
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Preview Browser Frame */
+    .preview-stage {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .browser-chrome {
+      width: 100%;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 2px solid var(--outline-variant);
+      background: var(--kp-body-bg);
+      transition: max-width var(--dur-short) var(--ease-out);
+    }
+
+    .browser-chrome.mobile-frame {
+      max-width: 390px;
+      box-shadow: var(--shadow-grape);
+    }
+
+    .browser-topbar {
+      background: var(--surface-container-high);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+
+    .traffic-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .t-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: var(--rounded-full);
+    }
+    .t-dot.r { background: var(--primary); }
+    .t-dot.y { background: var(--data-4); }
+    .t-dot.g { background: var(--tertiary); }
+
+    .url-bar {
+      flex: 1;
+      max-width: 360px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: 4px var(--space-md);
+      font-family: var(--font-code);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Live Preview Website Canvas ("Книжковий Рай") */
+    .kp-canvas {
+      container-type: inline-size;
+      background-color: var(--kp-body-bg);
+      color: var(--kp-text);
+      font-family: var(--kp-font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-y: auto;
+      max-height: 78vh;
+    }
+
+    .kp-section-wrap {
+      position: relative;
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .kp-section-wrap.is-focused {
+      box-shadow: inset 0 0 0 4px var(--kp-highlight-ring);
+    }
+
+    .kp-class-badge {
+      display: none;
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      z-index: 5;
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-code);
+      font-size: 0.72rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-pink);
+      cursor: pointer;
+      border: none;
+    }
+
+    .show-badges .kp-class-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 1. .section-main */
+    .kp-section-main {
+      background-color: var(--kp-main-bg);
+      padding: 40px var(--space-lg) 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .kp-main-logo {
+      height: auto;
+      max-width: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .kp-main-title {
+      margin: 32px 0 16px;
+      color: var(--kp-white);
+      font-family: var(--kp-font-heading);
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.12;
+    }
+
+    .kp-main-subtitle {
+      margin: 0 0 32px;
+      color: var(--kp-white);
+      font-family: var(--kp-font-body);
+      font-size: clamp(1.05rem, 2vw, 1.375rem);
+      font-weight: 400;
+      max-width: 44ch;
+    }
+
+    .kp-main-button {
+      background-color: var(--kp-accent);
+      color: var(--kp-white);
+      border: none;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 12px 30px;
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform var(--dur-short) var(--ease-bounce), filter var(--dur-micro) var(--ease-out);
+    }
+    .kp-main-button:hover { transform: scale(1.04); filter: brightness(1.06); }
+
+    /* 2. .second-section */
+    .kp-second-section {
+      background-color: var(--kp-white);
+      padding: 64px var(--space-lg);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: var(--space-xl);
+      flex-wrap: wrap;
+    }
+
+    .kp-second-img-wrap {
+      width: min(440px, 100%);
+      overflow: hidden;
+      background: var(--kp-third-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kp-second-img-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .kp-second-info {
+      max-width: 540px;
+      flex: 1 1 300px;
+    }
+
+    .kp-section-subtitle {
+      margin: 0 0 10px 0;
+      color: var(--kp-accent);
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kp-section-title {
+      margin: 0 0 24px 0;
+      color: var(--kp-main-bg);
+      font-family: var(--kp-font-heading);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      text-transform: capitalize;
+      line-height: 1.2;
+    }
+
+    .kp-second-text {
+      margin: 18px 0 24px;
+      color: var(--kp-muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .kp-second-name {
+      margin: 0;
+      color: var(--kp-main-bg);
+      text-transform: capitalize;
+      font-weight: 500;
+    }
+
+    .kp-second-name2 {
+      color: var(--kp-accent);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* 3. .third-section */
+    .kp-third-section {
+      background-color: var(--kp-third-bg);
+      padding: 64px var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .kp-third-books {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      margin-top: 28px;
+      width: 100%;
+    }
+
+    .kp-book-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 195px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--kp-white);
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .kp-book-card:hover { transform: translateY(-4px); }
+
+    .kp-book-img {
+      height: 180px;
+      width: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kp-book-title {
+      margin: 12px 0 4px;
+      color: var(--kp-main-bg);
+      font-family: var(--kp-font-heading);
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .kp-book-author {
+      margin: 2px 0 8px;
+      color: var(--kp-muted);
+      font-size: 0.9rem;
+    }
+
+    .kp-book-price {
+      margin: auto 0 0;
+      color: var(--kp-accent);
+      font-size: 1.15rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 4. .footer */
+    .kp-footer {
+      background-color: var(--kp-footer-bg);
+      padding: 64px var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .kp-footer .kp-section-subtitle {
+      color: var(--kp-footer-text-soft);
+    }
+
+    .kp-footer-title {
+      color: var(--kp-white);
+    }
+
+    .kp-footer-text {
+      max-width: 600px;
+      text-align: center;
+      margin: 0 0 24px;
+      color: var(--kp-footer-text-soft);
+      font-size: 1.1rem;
+      line-height: 1.55;
+    }
+
+    .kp-footer-text-main {
+      color: var(--kp-white);
+    }
+
+    .kp-footer-form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .kp-form-title {
+      margin: 16px 0 8px;
+      text-align: center;
+      color: var(--kp-white);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+
+    .kp-form-input {
+      width: 100%;
+      height: 44px;
+      margin-bottom: 6px;
+      padding: 0 14px;
+      background-color: var(--kp-footer-bg);
+      color: var(--kp-white);
+      border: 1px solid var(--kp-white);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .kp-form-button {
+      margin-top: 24px;
+      padding: 12px 26px;
+      min-height: 44px;
+      background-color: var(--kp-accent);
+      color: var(--kp-white);
+      font-weight: 700;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .kp-form-button:hover { transform: scale(1.04); }
+
+    .kp-form-status {
+      margin: 16px 0 0;
+      padding: 10px 16px;
+      border-radius: var(--rounded);
+      background: var(--kp-white);
+      color: var(--kp-footer-bg);
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .kp-form-status.visible { display: block; }
+
+    /* Container query for narrow mobile preview inside browser frame */
+    @container (max-width: 540px) {
+      .kp-second-section {
+        flex-direction: column;
+        padding: 40px var(--space-md);
+        gap: var(--space-md);
+      }
+      .kp-section-main {
+        padding: 32px var(--space-md) 64px;
+      }
+      .kp-third-section,
+      .kp-footer {
+        padding: 40px var(--space-md);
+      }
+      .kp-book-card {
+        width: 100%;
+        max-width: 260px;
+      }
+    }
+
+    /* Code Export View */
+    .code-stage {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .code-stage.visible { display: flex; }
+
+    .code-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .code-filename {
+      font-family: var(--font-code);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--code-attr);
+    }
+
+    .code-pre {
+      margin: 0;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--code-surface);
+      font-family: var(--font-code);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      overflow: auto;
+      max-height: 66vh;
+      white-space: pre;
+      tab-size: 2;
+    }
+
+    .copy-toast {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--positive);
+      background: var(--positive-soft);
+      padding: 4px var(--space-md);
+      border-radius: var(--rounded-full);
+      display: none;
+    }
+    .copy-toast.visible { display: inline-flex; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .mobile-mode-bar { display: flex; }
+      .studio-grid { grid-template-columns: 1fr; }
+      .studio-grid[data-mobile-view="controls"] .preview-pane { display: none; }
+      .studio-grid[data-mobile-view="preview"] .controls-pane { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm); }
+      .studio-header { padding: var(--space-md); border-radius: var(--rounded); }
+      .step-nav-card { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .step-pill { font-size: 0.68rem; padding: 4px 2px; }
+      .control-row { grid-template-columns: 1fr; }
+      .palette-grid { grid-template-columns: 1fr; }
+      .editor-card, .hint-card { padding: var(--space-md); }
+      .kp-canvas { max-height: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Studio Header -->
+    <header class="studio-header">
+      <div class="brand-block">
+        <div class="kicker-row">
+          <span class="badge-pill">Інформатика · 8 клас</span>
+          <span class="badge-pill grape">Проєкт 1 · Тема 18–19</span>
+        </div>
+        <h1 class="studio-title">Конструктор сайту <em>«Книжковий Рай»</em></h1>
+        <p class="studio-subtitle">Обирай елементи ліворуч, вивчаючи HTML-теги та CSS-властивості, і спостерігай за миттєвим результатом праворуч.</p>
+      </div>
+
+      <div class="header-actions">
+        <div class="progress-card" aria-live="polite">
+          <div class="progress-top">
+            <span>Прогрес роботи</span>
+            <span class="progress-count" id="progress-text">0 / 5</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-soft btn-sm" id="reset-btn" onclick="handleResetClick(this)">Скинути до зразка</button>
+      </div>
+    </header>
+
+    <!-- Mobile Mode Bar (< 960px) -->
+    <nav class="mobile-mode-bar" aria-label="Перемикач режиму екрана">
+      <button type="button" class="mobile-mode-btn active" data-mob="both" onclick="setMobileView('both')">Обидві панелі</button>
+      <button type="button" class="mobile-mode-btn" data-mob="controls" onclick="setMobileView('controls')">Налаштування</button>
+      <button type="button" class="mobile-mode-btn" data-mob="preview" onclick="setMobileView('preview')">Живий сайт</button>
+    </nav>
+
+    <!-- Split-View Workspace -->
+    <main class="studio-grid" id="studio-grid" data-mobile-view="both">
+      <!-- LEFT PANEL: Controls + Step-by-Step Hints -->
+      <section class="controls-pane" aria-label="Панель керування елементами сайту">
+        <div class="step-nav-card" role="tablist" aria-label="Етапи створення сайту">
+          <button type="button" class="step-pill active" id="step-btn-1" onclick="selectStep(1)">
+            <span class="step-num">Крок 1</span>
+            <span>Головна</span>
+          </button>
+          <button type="button" class="step-pill" id="step-btn-2" onclick="selectStep(2)">
+            <span class="step-num">Крок 2</span>
+            <span>Про нас</span>
+          </button>
+          <button type="button" class="step-pill" id="step-btn-3" onclick="selectStep(3)">
+            <span class="step-num">Крок 3</span>
+            <span>Книги</span>
+          </button>
+          <button type="button" class="step-pill" id="step-btn-4" onclick="selectStep(4)">
+            <span class="step-num">Крок 4</span>
+            <span>Футер</span>
+          </button>
+          <button type="button" class="step-pill" id="step-btn-5" onclick="selectStep(5)">
+            <span class="step-num">Крок 5</span>
+            <span>CSS + Тест</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Controls Card -->
+        <div class="editor-card" id="editor-card"></div>
+
+        <!-- Contextual HTML & CSS Hint Card -->
+        <div class="hint-card" id="hint-card"></div>
+      </section>
+
+      <!-- RIGHT PANEL: Live Preview & Code Viewer -->
+      <section class="preview-pane" aria-label="Живий перегляд результату">
+        <div class="preview-toolbar">
+          <div class="tab-pills" role="tablist" aria-label="Режим перегляду">
+            <button type="button" class="tab-pill active" id="tab-preview" onclick="setRightTab('preview')">Живий макет</button>
+            <button type="button" class="tab-pill" id="tab-html" onclick="setRightTab('html')">index.html</button>
+            <button type="button" class="tab-pill" id="tab-css" onclick="setRightTab('css')">style.css</button>
+          </div>
+
+          <div class="toolbar-right">
+            <button type="button" class="toggle-chip" id="btn-badges" onclick="toggleClassBadges()">Класи CSS</button>
+            <button type="button" class="toggle-chip" id="btn-device" onclick="toggleDeviceFrame()">Мобільний вигляд</button>
+          </div>
+        </div>
+
+        <!-- Live Preview Stage -->
+        <div class="preview-stage" id="preview-stage">
+          <div class="browser-chrome" id="browser-chrome">
+            <div class="browser-topbar">
+              <div class="traffic-dots" aria-hidden="true">
+                <span class="t-dot r"></span>
+                <span class="t-dot y"></span>
+                <span class="t-dot g"></span>
+              </div>
+              <div class="url-bar">book-heaven/index.html</div>
+            </div>
+
+            <div class="kp-canvas" id="kp-canvas">
+              <!-- Section 1: main.section-main -->
+              <div class="kp-section-wrap is-focused" id="wrap-sec-1">
+                <button type="button" class="kp-class-badge" onclick="selectStep(1)">&lt;main class="section-main"&gt;</button>
+                <div class="kp-section-main" id="kp-main">
+                  <div class="kp-main-logo" id="kp-logo-box"></div>
+                  <h1 class="kp-main-title" id="kp-main-title"></h1>
+                  <h2 class="kp-main-subtitle" id="kp-main-subtitle"></h2>
+                  <button type="button" class="kp-main-button" id="kp-main-btn" onclick="scrollPreviewToAbout()"></button>
+                </div>
+              </div>
+
+              <!-- Section 2: section.second-section -->
+              <div class="kp-section-wrap" id="wrap-sec-2">
+                <button type="button" class="kp-class-badge" onclick="selectStep(2)">&lt;section class="second-section"&gt;</button>
+                <div class="kp-second-section" id="kp-second">
+                  <div class="kp-second-img-wrap" id="kp-second-img-wrap"></div>
+                  <div class="kp-second-info">
+                    <h3 class="kp-section-subtitle" id="kp-about-kicker"></h3>
+                    <h3 class="kp-section-title" id="kp-about-title"></h3>
+                    <p class="kp-second-text" id="kp-about-text"></p>
+                    <p class="kp-second-name">
+                      <span class="kp-second-name2" id="kp-founder-name"></span>
+                      <span id="kp-founder-role"></span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 3: section.third-section -->
+              <div class="kp-section-wrap" id="wrap-sec-3">
+                <button type="button" class="kp-class-badge" onclick="selectStep(3)">&lt;section class="third-section"&gt;</button>
+                <div class="kp-third-section" id="kp-third">
+                  <h3 class="kp-section-subtitle" id="kp-books-kicker"></h3>
+                  <h3 class="kp-section-title" id="kp-books-title"></h3>
+                  <div class="kp-third-books" id="kp-books-grid"></div>
+                </div>
+              </div>
+
+              <!-- Section 4: footer.footer -->
+              <div class="kp-section-wrap" id="wrap-sec-4">
+                <button type="button" class="kp-class-badge" onclick="selectStep(4)">&lt;footer class="footer"&gt;</button>
+                <div class="kp-footer" id="kp-footer">
+                  <h3 class="kp-section-subtitle" id="kp-footer-kicker"></h3>
+                  <h3 class="kp-section-title kp-footer-title" id="kp-footer-title"></h3>
+                  <p class="kp-footer-text">
+                    <span class="kp-footer-text-main" id="kp-footer-lead"></span><br>
+                    <span id="kp-footer-phone-line"></span>
+                  </p>
+                  <form class="kp-footer-form" onsubmit="handlePreviewFormSubmit(event)">
+                    <label for="pv-name" class="kp-form-title" id="kp-lbl-name"></label>
+                    <input type="text" id="pv-name" class="kp-form-input" placeholder="Олена Коваленко">
+                    <label for="pv-email" class="kp-form-title" id="kp-lbl-email"></label>
+                    <input type="email" id="pv-email" class="kp-form-input" placeholder="olena@example.com">
+                    <label for="pv-phone" class="kp-form-title" id="kp-lbl-phone"></label>
+                    <input type="tel" id="pv-phone" class="kp-form-input" placeholder="+380 67 000 00 00">
+                    <button type="submit" class="kp-form-button" id="kp-footer-btn"></button>
+                    <p class="kp-form-status" id="kp-form-status" role="status"></p>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Code Export Stage (HTML / CSS) -->
+        <div class="code-stage" id="code-stage">
+          <div class="code-toolbar">
+            <span class="code-filename" id="code-filename">index.html</span>
+            <div class="toolbar-right">
+              <span class="copy-toast" id="copy-toast">Скопійовано!</span>
+              <button type="button" class="btn btn-soft btn-sm" onclick="copyCurrentCode()">Копіювати код</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="downloadCurrentCode()">Завантажити файл</button>
+            </div>
+          </div>
+          <pre class="code-pre" id="code-output"></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const DEFAULT_BOOKS = [
+      {
+        title: `Маленький принц`,
+        author: `Антуан де Сент-Екзюпері`,
+        price: `150 грн`,
+        color: `#556b2f`,
+        icon: `star`
+      },
+      {
+        title: `Тореадори з Васюківки`,
+        author: `Всеволод Нестайко`,
+        price: `220 грн`,
+        color: `#7c52aa`,
+        icon: `compass`
+      },
+      {
+        title: `Гаррі Поттер і філософський камінь`,
+        author: `Джоан Роулінг`,
+        price: `310 грн`,
+        color: `#0077a8`,
+        icon: `sparkles`
+      },
+      {
+        title: `Кобзар`,
+        author: `Тарас Шевченко`,
+        price: `260 грн`,
+        color: `#c25900`,
+        icon: `feather`
+      }
+    ];
+
+    function createDefaultState() {
+      return {
+        currentStep: 1,
+        rightTab: `preview`,
+        showBadges: false,
+        mobileFrame: false,
+        completedSteps: [],
+        activeBookIdx: 0,
+        quizAnswers: {},
+        site: {
+          logoId: `open-book`,
+          logoWidth: 160,
+          mainTitle: `Книжковий Рай`,
+          mainSubtitle: `Відкрий для себе наступну чудову книгу`,
+          mainBtnText: `Дізнатися більше`,
+          mainBtnRadius: 25,
+
+          libraryScene: `shelves`,
+          aboutImgBorder: 5,
+          aboutImgRadius: 20,
+          aboutKicker: `ЛАСКАВО ПРОСИМО ДО КНИЖКОВОГО РАЮ`,
+          aboutTitle: `Про нашу бібліотеку`,
+          aboutText: `Ласкаво просимо до нашої бібліотеки, де ви знайдете широкий вибір книг для будь-якого віку та вподобань. Приходьте та насолоджуйтеся читанням у затишній атмосфері.`,
+          founderName: `ІВАН ІВАНЕНКО`,
+          founderRole: ` - Засновник Книжкового Раю`,
+
+          booksKicker: `РЕКОМЕНДОВАНІ КНИГИ`,
+          booksTitle: `Наша колекція`,
+          books: JSON.parse(JSON.stringify(DEFAULT_BOOKS)),
+
+          footerKicker: `КНИЖКОВИЙ РАЙ`,
+          footerTitle: `Приєднуйтесь до нашої спільноти`,
+          footerLead: `Підпишіться на нашу розсилку, щоб отримувати останні новини про новинки, ексклюзивні пропозиції та багато іншого.`,
+          footerPhone: `Для запитів, будь ласка, зв'яжіться з нами за номером (+380) 123-456-789`,
+          labelName: `Ім'я`,
+          labelEmail: `Електронна пошта`,
+          labelPhone: `Телефон`,
+          footerBtnText: `Підписатися`,
+
+          paletteId: `textbook`,
+          headingFont: `Lora`,
+          bodyFont: `Roboto`
+        }
+      };
+    }
+
+    const PALETTES = {
+      textbook: {
+        name: `Зразок підручника`,
+        mainBg: `#556b2f`,
+        accent: `#4d7c4d`,
+        accentRaw: `#8fbc8f`,
+        footerBg: `#2f4f4f`,
+        footerSoft: `#b8e0b8`
+      },
+      amber: {
+        name: `Тепла бібліотека`,
+        mainBg: `#9a3412`,
+        accent: `#b45309`,
+        accentRaw: `#d97706`,
+        footerBg: `#431407`,
+        footerSoft: `#fed7aa`
+      },
+      indigo: {
+        name: `Вечірня читальня`,
+        mainBg: `#312e81`,
+        accent: `#0369a1`,
+        accentRaw: `#38bdf8`,
+        footerBg: `#1e1b4b`,
+        footerSoft: `#bae6fd`
+      },
+      berry: {
+        name: `Ягідний сад`,
+        mainBg: `#831843`,
+        accent: `#a21caf`,
+        accentRaw: `#f080c0`,
+        footerBg: `#4a044e`,
+        footerSoft: `#fbcfe8`
+      }
+    };
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        q: `1. Який семантичний HTML-тег використовується для головної першої секції сайту «Книжковий Рай»?`,
+        opts: [`<div class="top">`, `<main class="section-main">`, `<header class="hero">`],
+        correct: 1,
+        explain: `За макетом підручника перша секція оформлюється тегом <main class="section-main">.`
+      },
+      {
+        id: `q2`,
+        q: `2. Навіщо у блоці second-section-name ім'я «ІВАН ІВАНЕНКО» загорнули у тег <span>?`,
+        opts: [
+          `Щоб перенести текст на новий рядок`,
+          `Щоб задати інший колір, напівжирність та великі літери лише для імені`,
+          `Щоб створити посилання на сторінку засновника`
+        ],
+        correct: 1,
+        explain: `Тег <span class="second-section-name2"> дозволяє стилізувати частину рядка окремо від решти абзацу.`
+      },
+      {
+        id: `q3`,
+        q: `3. Яка CSS-властивість дозволяє карткам книг переноситися на новий рядок, якщо вони не вміщаються?`,
+        opts: [`flex-wrap: wrap;`, `flex-direction: column;`, `text-transform: uppercase;`],
+        correct: 0,
+        explain: `flex-wrap: wrap; у .third-section-books забезпечує адаптивне перенесення карток книг.`
+      },
+      {
+        id: `q4`,
+        q: `4. Яка пара шрифтів задана за умовою проєкту для заголовків і тексту?`,
+        opts: [`Arial та Times New Roman`, `Lora (заголовки) та Roboto (текст)`, `Impact та Comic Sans`],
+        correct: 1,
+        explain: `Шрифт із засічками Lora робить заголовки книжковими, а Roboto забезпечує легке читання основного тексту.`
+      }
+    ];
+
+    let appState = createDefaultState();
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function getLogoSvg(logoId, widthPx) {
+      const w = Math.max(80, Math.min(240, Number(widthPx) || 160));
+      if (logoId === `stack`) {
+        return `<svg width="${w}" height="${Math.round(w * 0.72)}" viewBox="0 0 180 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="24" y="84" width="132" height="24" rx="7" fill="#ffffff" fill-opacity="0.95"/>
+          <rect x="34" y="89" width="96" height="14" rx="4" fill="#8fbc8f"/>
+          <rect x="36" y="54" width="114" height="24" rx="7" fill="#fef3c7"/>
+          <rect x="44" y="59" width="84" height="14" rx="4" fill="#d97706" fill-opacity="0.65"/>
+          <rect x="30" y="24" width="120" height="24" rx="7" fill="#ffffff"/>
+          <circle cx="52" cy="36" r="5" fill="#556b2f"/>
+          <rect x="66" y="33" width="66" height="6" rx="3" fill="#556b2f"/>
+        </svg>`;
+      }
+      if (logoId === `sprout`) {
+        return `<svg width="${w}" height="${Math.round(w * 0.75)}" viewBox="0 0 180 135" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M90 54C90 36 106 20 124 20C124 38 108 54 90 54Z" fill="#b8e0b8"/>
+          <path d="M90 60C90 42 74 28 56 28C56 46 72 60 90 60Z" fill="#8fbc8f"/>
+          <path d="M90 52V78" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M22 72C22 66 28 62 34 64L90 80L146 64C152 62 158 66 158 72V106C158 111 153 115 147 113L90 98L33 113C27 115 22 111 22 106V72Z" fill="#ffffff"/>
+          <path d="M90 80V98" stroke="#556b2f" stroke-width="4"/>
+        </svg>`;
+      }
+      if (logoId === `magic`) {
+        return `<svg width="${w}" height="${Math.round(w * 0.75)}" viewBox="0 0 180 135" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M90 14L94 26L106 30L94 34L90 46L86 34L74 30L86 26L90 14Z" fill="#fde68a"/>
+          <circle cx="48" cy="34" r="5" fill="#b8e0b8"/>
+          <circle cx="132" cy="34" r="5" fill="#b8e0b8"/>
+          <path d="M24 58C48 48 72 52 90 64C108 52 132 48 156 58V112C132 102 108 106 90 118C72 106 48 102 24 112V58Z" fill="#ffffff"/>
+          <path d="M90 64V118" stroke="#556b2f" stroke-width="4"/>
+          <path d="M40 74H74M40 88H70M106 74H140M110 88H140" stroke="#8fbc8f" stroke-width="4" stroke-linecap="round"/>
+        </svg>`;
+      }
+      /* default: open-book */
+      return `<svg width="${w}" height="${Math.round(w * 0.72)}" viewBox="0 0 180 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M22 34C48 24 72 28 90 40C108 28 132 24 158 34V102C132 92 108 96 90 108C72 96 48 92 22 102V34Z" fill="#ffffff"/>
+        <path d="M90 40V108" stroke="#556b2f" stroke-width="4"/>
+        <path d="M36 52H74M36 66H74M36 80H68" stroke="#8fbc8f" stroke-width="4" stroke-linecap="round"/>
+        <path d="M106 52H144M106 66H144M112 80H144" stroke="#8fbc8f" stroke-width="4" stroke-linecap="round"/>
+        <path d="M118 28V52L126 46L134 52V28" fill="#fde68a"/>
+      </svg>`;
+    }
+
+    function getLibrarySceneSvg(sceneId) {
+      if (sceneId === `reading`) {
+        return `<svg viewBox="0 0 500 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="500" height="320" fill="#f3f6ee"/>
+          <rect x="40" y="36" width="170" height="170" rx="14" fill="#d9ead3" stroke="#556b2f" stroke-width="6"/>
+          <circle cx="155" cy="82" r="24" fill="#fde68a"/>
+          <path d="M40 164Q100 130 150 156T210 150V206H40V164Z" fill="#8fbc8f"/>
+          <rect x="255" y="130" width="195" height="20" rx="6" fill="#a66e38"/>
+          <rect x="275" y="150" width="16" height="120" fill="#6e4422"/>
+          <rect x="415" y="150" width="16" height="120" fill="#6e4422"/>
+          <path d="M295 104H345L338 130H302L295 104Z" fill="#ffffff" stroke="#556b2f" stroke-width="3"/>
+          <path d="M320 62V104" stroke="#556b2f" stroke-width="4"/>
+          <path d="M298 62H342L332 34H308L298 62Z" fill="#8fbc8f"/>
+          <rect x="355" y="112" width="68" height="18" rx="4" fill="#556b2f"/>
+          <rect x="364" y="96" width="54" height="16" rx="4" fill="#c25900"/>
+          <rect x="85" y="210" width="120" height="60" rx="18" fill="#8fbc8f"/>
+          <rect x="75" y="190" width="34" height="80" rx="12" fill="#556b2f"/>
+        </svg>`;
+      }
+      if (sceneId === `window`) {
+        return `<svg viewBox="0 0 500 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="500" height="320" fill="#eef4ea"/>
+          <path d="M120 150C120 78 178 24 250 24C322 24 380 78 380 150V240H120V150Z" fill="#cfe8ef" stroke="#556b2f" stroke-width="8"/>
+          <path d="M250 24V240M120 144H380" stroke="#556b2f" stroke-width="6"/>
+          <circle cx="295" cy="84" r="22" fill="#fef08a"/>
+          <rect x="92" y="240" width="316" height="26" rx="8" fill="#a66e38"/>
+          <rect x="135" y="216" width="84" height="24" rx="5" fill="#556b2f"/>
+          <rect x="145" y="194" width="68" height="22" rx="5" fill="#7c52aa"/>
+          <path d="M310 212H352L346 240H316L310 212Z" fill="#c25900"/>
+          <circle cx="331" cy="196" r="18" fill="#556b2f"/>
+          <circle cx="318" cy="186" r="12" fill="#8fbc8f"/>
+          <circle cx="344" cy="188" r="12" fill="#8fbc8f"/>
+        </svg>`;
+      }
+      /* default: shelves */
+      return `<svg viewBox="0 0 500 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="500" height="320" fill="#f2f6ed"/>
+        <rect x="44" y="26" width="412" height="268" rx="16" fill="#6e4422"/>
+        <rect x="60" y="42" width="380" height="72" rx="6" fill="#f7f3e9"/>
+        <rect x="60" y="128" width="380" height="72" rx="6" fill="#f7f3e9"/>
+        <rect x="60" y="214" width="380" height="68" rx="6" fill="#f7f3e9"/>
+        <rect x="74" y="54" width="24" height="60" rx="3" fill="#556b2f"/>
+        <rect x="102" y="62" width="20" height="52" rx="3" fill="#8fbc8f"/>
+        <rect x="126" y="48" width="26" height="66" rx="3" fill="#c25900"/>
+        <rect x="156" y="58" width="22" height="56" rx="3" fill="#2f4f4f"/>
+        <rect x="194" y="54" width="24" height="60" rx="3" transform="rotate(-10 194 54)" fill="#7c52aa"/>
+        <circle cx="330" cy="86" r="24" fill="#8fbc8f"/>
+        <rect x="314" y="96" width="32" height="18" rx="4" fill="#c25900"/>
+        <rect x="80" y="140" width="28" height="60" rx="3" fill="#0077a8"/>
+        <rect x="112" y="148" width="22" height="52" rx="3" fill="#556b2f"/>
+        <rect x="138" y="136" width="26" height="64" rx="3" fill="#b8326a"/>
+        <rect x="220" y="176" width="90" height="24" rx="4" fill="#556b2f"/>
+        <rect x="228" y="156" width="76" height="20" rx="4" fill="#8fbc8f"/>
+        <rect x="338" y="140" width="24" height="60" rx="3" fill="#2f4f4f"/>
+        <rect x="366" y="148" width="22" height="52" rx="3" fill="#c25900"/>
+        <rect x="92" y="222" width="24" height="60" rx="3" fill="#7c52aa"/>
+        <rect x="120" y="230" width="22" height="52" rx="3" fill="#556b2f"/>
+        <rect x="146" y="224" width="26" height="58" rx="3" fill="#0077a8"/>
+        <rect x="260" y="224" width="24" height="58" rx="3" fill="#556b2f"/>
+        <rect x="288" y="232" width="22" height="50" rx="3" fill="#8fbc8f"/>
+        <rect x="314" y="222" width="26" height="60" rx="3" fill="#c25900"/>
+      </svg>`;
+    }
+
+    function getBookCoverSvg(book, idx) {
+      const color = book.color || `#556b2f`;
+      let emblem = `<circle cx="66" cy="78" r="20" fill="#ffffff" fill-opacity="0.25"/><path d="M66 64L70 74L80 78L70 82L66 92L62 82L52 78L62 74L66 64Z" fill="#fde68a"/>`;
+      if (book.icon === `compass`) {
+        emblem = `<circle cx="66" cy="78" r="22" stroke="#ffffff" stroke-width="3" fill="none"/><polygon points="66,62 73,78 66,94 59,78" fill="#fde68a"/>`;
+      } else if (book.icon === `sparkles`) {
+        emblem = `<path d="M66 58L71 73L86 78L71 83L66 98L61 83L46 78L61 73L66 58Z" fill="#fde68a"/><circle cx="88" cy="60" r="4" fill="#ffffff"/>`;
+      } else if (book.icon === `feather`) {
+        emblem = `<path d="M48 96C52 74 68 60 86 56C84 74 70 88 48 96Z" fill="#fde68a"/><path d="M46 98L76 66" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>`;
+      }
+      return `<svg width="128" height="174" viewBox="0 0 132 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="14" y="10" width="108" height="160" rx="10" fill="${color}"/>
+        <rect x="14" y="10" width="16" height="160" rx="5" fill="#000000" fill-opacity="0.2"/>
+        <rect x="38" y="24" width="72" height="12" rx="4" fill="#ffffff" fill-opacity="0.88"/>
+        ${emblem}
+        <rect x="40" y="122" width="68" height="8" rx="4" fill="#ffffff" fill-opacity="0.7"/>
+        <rect x="48" y="136" width="52" height="6" rx="3" fill="#ffffff" fill-opacity="0.45"/>
+        <text x="108" y="156" fill="#ffffff" fill-opacity="0.55" font-size="11" font-family="sans-serif" font-weight="700" text-anchor="end">#${idx + 1}</text>
+      </svg>`;
+    }
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function selectStep(stepNum) {
+      appState.currentStep = stepNum;
+      renderAll();
+      scrollPreviewToStep(stepNum);
+      persistState();
+    }
+
+    function scrollPreviewToStep(stepNum) {
+      if (stepNum < 1 || stepNum > 4) return;
+      const target = document.getElementById(`wrap-sec-` + stepNum);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function scrollPreviewToAbout() {
+      const target = document.getElementById(`wrap-sec-2`);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function toggleStepDone(stepNum) {
+      const idx = appState.completedSteps.indexOf(stepNum);
+      if (idx === -1) {
+        appState.completedSteps.push(stepNum);
+      } else {
+        appState.completedSteps.splice(idx, 1);
+      }
+      renderProgress();
+      renderControls();
+      renderStepButtons();
+      persistState();
+    }
+
+    function setRightTab(tab) {
+      appState.rightTab = tab;
+      renderRightPaneVisibility();
+      if (tab === `html` || tab === `css`) {
+        renderCodeView();
+      }
+      persistState();
+    }
+
+    function toggleClassBadges() {
+      appState.showBadges = !appState.showBadges;
+      renderToolbarState();
+      persistState();
+    }
+
+    function toggleDeviceFrame() {
+      appState.mobileFrame = !appState.mobileFrame;
+      renderToolbarState();
+      persistState();
+    }
+
+    function setMobileView(mode) {
+      const grid = document.getElementById(`studio-grid`);
+      if (grid) grid.setAttribute(`data-mobile-view`, mode);
+      const btns = document.querySelectorAll(`.mobile-mode-btn`);
+      btns.forEach(function(b) {
+        b.classList.toggle(`active`, b.getAttribute(`data-mob`) === mode);
+      });
+    }
+
+    function updateSiteField(field, value) {
+      appState.site[field] = value;
+      renderPreview();
+      if (appState.rightTab !== `preview`) renderCodeView();
+      persistState();
+    }
+
+    function syncLogoWidthSlider(val) {
+      const num = Math.max(80, Math.min(240, Number(val) || 160));
+      appState.site.logoWidth = num;
+      const numEl = document.getElementById(`num-logo-width`);
+      if (numEl) numEl.value = num;
+      renderPreview();
+      if (appState.rightTab !== `preview`) renderCodeView();
+      persistState();
+    }
+
+    function syncLogoWidthNumber(val) {
+      const num = Math.max(80, Math.min(240, Number(val) || 160));
+      appState.site.logoWidth = num;
+      const sliderEl = document.getElementById(`slider-logo-width`);
+      if (sliderEl) sliderEl.value = num;
+      renderPreview();
+      if (appState.rightTab !== `preview`) renderCodeView();
+      persistState();
+    }
+
+    function syncBtnRadiusSlider(val) {
+      const num = Math.max(0, Math.min(35, Number(val) || 0));
+      appState.site.mainBtnRadius = num;
+      const numEl = document.getElementById(`num-btn-radius`);
+      if (numEl) numEl.value = num;
+      renderPreview();
+      if (appState.rightTab !== `preview`) renderCodeView();
+      persistState();
+    }
+
+    function syncBtnRadiusNumber(val) {
+      const num = Math.max(0, Math.min(35, Number(val) || 0));
+      appState.site.mainBtnRadius = num;
+      const sliderEl = document.getElementById(`slider-btn-radius`);
+      if (sliderEl) sliderEl.value = num;
+      renderPreview();
+      if (appState.rightTab !== `preview`) renderCodeView();
+      persistState();
+    }
+
+    function syncAboutBorderSlider(val) {
+      const num = Math.max(0, Math.min(14, Number(val) || 0));
+      appState.site.aboutImgBorder = num;
+      const numEl = document.getElementById(`num-about-border`);
+      if (numEl) numEl.value = num;
+      renderPreview();
+      if (appState.rightTab !== `preview`) renderCodeView();
+      persistState();
+    }
+
+    function syncAboutBorderNumber(val) {
+      const num = Math.max(0, Math.min(14, Number(val) || 0));
+      appState.site.aboutImgBorder = num;
+      const sliderEl = document.getElementById(`slider-about-border`);
+      if (sliderEl) sliderEl.value = num;
+      renderPreview();
+      if (appState.rightTab !== `preview`) renderCodeView();
+      persistState();
+    }
+
+    function selectLogoOption(logoId) {
+      appState.site.logoId = logoId;
+      renderControls();
+      renderPreview();
+      if (appState.rightTab !== `preview`) renderCodeView();
+      persistState();
+    }
+
+    function selectLibraryScene(sceneId) {
+      appState.site.libraryScene = sceneId;
+      renderControls();
+      renderPreview();
+      if (appState.rightTab !== `preview`) renderCodeView();
+      persistState();
+    }
+
+    function selectBookTab(idx) {
+      appState.activeBookIdx = idx;
+      renderControls();
+      persistState();
+    }
+
+    function updateBookField(idx, field, value) {
+      if (!appState.site.books[idx]) return;
+      appState.site.books[idx][field] = value;
+      renderPreview();
+      if (field === `color` || field === `icon`) {
+        renderControls();
+      }
+      if (appState.rightTab !== `preview`) renderCodeView();
+      persistState();
+    }
+
+    function addExtraBook() {
+      if (appState.site.books.length >= 6) return;
+      appState.site.books.push({
+        title: `Нова книга #` + (appState.site.books.length + 1),
+        author: `Улюблений автор`,
+        price: `195 грн`,
+        color: `#b8326a`,
+        icon: `star`
+      });
+      appState.activeBookIdx = appState.site.books.length - 1;
+      renderControls();
+      renderPreview();
+      if (appState.rightTab !== `preview`) renderCodeView();
+      persistState();
+    }
+
+    function removeActiveBook() {
+      if (appState.site.books.length <= 2) return;
+      appState.site.books.splice(appState.activeBookIdx, 1);
+      appState.activeBookIdx = Math.max(0, appState.activeBookIdx - 1);
+      renderControls();
+      renderPreview();
+      if (appState.rightTab !== `preview`) renderCodeView();
+      persistState();
+    }
+
+    function selectPalette(paletteId) {
+      appState.site.paletteId = paletteId;
+      renderControls();
+      renderPreview();
+      if (appState.rightTab !== `preview`) renderCodeView();
+      persistState();
+    }
+
+    function selectQuizOption(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderControls();
+      persistState();
+    }
+
+    function handlePreviewFormSubmit(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById(`pv-name`);
+      const emailInput = document.getElementById(`pv-email`);
+      const statusEl = document.getElementById(`kp-form-status`);
+      if (!statusEl) return;
+
+      const userName = nameInput ? nameInput.value.trim() : ``;
+      const userEmail = emailInput ? emailInput.value.trim() : ``;
+
+      if (!userName || !userEmail) {
+        statusEl.textContent = `Будь ласка, заповніть ім'я та електронну пошту, щоб перевірити форму!`;
+        statusEl.classList.add(`visible`);
+        return;
+      }
+      statusEl.textContent = `Дякуємо, ` + userName + `! Ви успішно підписалися на новини «Книжкового Раю».`;
+      statusEl.classList.add(`visible`);
+    }
+
+    function handleResetClick(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`armed`);
+        btn.textContent = `Підтвердити скидання?`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`armed`);
+            btn.textContent = `Скинути до зразка`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`armed`);
+      btn.textContent = `Скинути до зразка`;
+      appState = createDefaultState();
+      renderAll();
+      persistState();
+    }
+
+    function generateIndexHtml() {
+      const s = appState.site;
+      const booksHtml = s.books.map(function(b, i) {
+        return `            <div class="third-section-book">
+                <img src="img/book${i + 1}.png" alt="${escapeHtml(b.title)}" class="book-img">
+                <h4 class="book-title">${escapeHtml(b.title)}</h4>
+                <p class="book-author">${escapeHtml(b.author)}</p>
+                <p class="book-price">${escapeHtml(b.price)}</p>
+            </div>`;
+      }).join(`\n`);
+
+      return `<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${escapeHtml(s.mainTitle)}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="section-main">
+        <img class="section-main-logo" src="img/logo.png" alt="логотип">
+        <h1 class="section-main-title">${escapeHtml(s.mainTitle)}</h1>
+        <h2 class="section-main-subtitle">${escapeHtml(s.mainSubtitle)}</h2>
+        <button class="section-main-button" type="button">${escapeHtml(s.mainBtnText)}</button>
+    </main>
+
+    <section class="second-section">
+        <img src="img/library.jpg" alt="зображення бібліотеки" class="second-section-img">
+        <div class="second-section-info">
+            <h3 class="section-subtitle">${escapeHtml(s.aboutKicker)}</h3>
+            <h3 class="section-title">${escapeHtml(s.aboutTitle)}</h3>
+            <p class="second-section-text">${escapeHtml(s.aboutText)}</p>
+            <p class="second-section-name"><span class="second-section-name2">${escapeHtml(s.founderName)}</span>${escapeHtml(s.founderRole)}</p>
+        </div>
+    </section>
+
+    <section class="third-section">
+        <h3 class="section-subtitle">${escapeHtml(s.booksKicker)}</h3>
+        <h3 class="section-title">${escapeHtml(s.booksTitle)}</h3>
+        <div class="third-section-books">
+${booksHtml}
+        </div>
+    </section>
+
+    <footer class="footer">
+        <h3 class="section-subtitle">${escapeHtml(s.footerKicker)}</h3>
+        <h3 class="section-title footer-title">${escapeHtml(s.footerTitle)}</h3>
+        <p class="footer-text"><span class="footer-text-main">${escapeHtml(s.footerLead)}</span><br>${escapeHtml(s.footerPhone)}</p>
+        <form action="" class="footer-form">
+            <p class="form-title">${escapeHtml(s.labelName)}</p>
+            <input type="text" id="name" class="form-input">
+            <p class="form-title">${escapeHtml(s.labelEmail)}</p>
+            <input type="email" id="email" class="form-input">
+            <p class="form-title">${escapeHtml(s.labelPhone)}</p>
+            <input type="tel" id="phone" class="form-input">
+            <button class="footer-button">${escapeHtml(s.footerBtnText)}</button>
+        </form>
+    </footer>
+</body>
+</html>`;
+    }
+
+    function generateStyleCss() {
+      const s = appState.site;
+      const pal = PALETTES[s.paletteId] || PALETTES.textbook;
+      return `body {
+    margin: 0;
+    font-family: '${s.bodyFont}', sans-serif;
+    color: #333;
+    background-color: #eaeaea;
+    font-size: 16px;
+}
+
+.section-main {
+    background-color: ${pal.mainBg};
+    padding-top: 40px;
+    padding-bottom: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.section-main-logo {
+    width: ${s.logoWidth}px;
+}
+
+.section-main-title {
+    margin-top: 40px;
+    margin-bottom: 20px;
+    color: #fff;
+    font-family: '${s.headingFont}', serif;
+    font-size: 55px;
+    font-weight: 700;
+}
+
+.section-main-subtitle {
+    margin-bottom: 40px;
+    color: #fff;
+    font-size: 22px;
+}
+
+.section-main-button {
+    background-color: ${pal.accentRaw};
+    border: none;
+    border-radius: ${s.mainBtnRadius}px;
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 12px 30px;
+    cursor: pointer;
+}
+
+.second-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 100px 0;
+}
+
+.second-section-img {
+    width: 500px;
+    border: ${s.aboutImgBorder}px solid ${pal.mainBg};
+    border-radius: ${s.aboutImgRadius}px;
+}
+
+.second-section-info {
+    margin-left: 30px;
+    max-width: 600px;
+}
+
+.section-subtitle {
+    margin: 0 0 10px 0;
+    color: ${pal.accentRaw};
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.section-title {
+    margin: 0 0 40px 0;
+    color: ${pal.mainBg};
+    font-family: '${s.headingFont}', serif;
+    font-size: 32px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.second-section-text {
+    margin: 30px;
+    color: #666;
+    font-size: 18px;
+}
+
+.second-section-name {
+    color: ${pal.mainBg};
+    text-transform: capitalize;
+}
+
+.second-section-name2 {
+    color: ${pal.accentRaw};
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.third-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #f5f5f5;
+    padding: 100px 0;
+}
+
+.third-section-books {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+    flex-wrap: wrap;
+}
+
+.third-section-book {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 10px 20px;
+}
+
+.book-img {
+    height: 200px;
+}
+
+.book-title {
+    margin: 10px 0 5px 0;
+    color: ${pal.mainBg};
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.book-author {
+    margin: 2px 0;
+    color: #666;
+}
+
+.book-price {
+    margin: 0;
+    color: ${pal.accentRaw};
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: ${pal.footerBg};
+    padding: 100px 0;
+}
+
+.footer-title {
+    color: #fff;
+}
+
+.footer-text {
+    width: 600px;
+    text-align: center;
+    margin: 0 0 20px 0;
+    color: ${pal.accentRaw};
+    font-size: 20px;
+}
+
+.footer-text-main {
+    color: #fff;
+}
+
+.footer-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.form-title {
+    margin: 20px 10px 10px;
+    text-align: center;
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.form-input {
+    width: 400px;
+    height: 40px;
+    margin-bottom: 10px;
+    padding: 0 10px;
+    background-color: ${pal.footerBg};
+    color: #fff;
+    border: 1px solid #fff;
+    border-radius: 8px;
+}
+
+.footer-button {
+    margin-top: 30px;
+    padding: 10px 20px;
+    background-color: ${pal.accentRaw};
+    color: #fff;
+    font-weight: 700;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}`;
+    }
+
+    function copyCurrentCode() {
+      const code = appState.rightTab === `css` ? generateStyleCss() : generateIndexHtml();
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(code).then(function() {
+          showCopyToast();
+        }).catch(function() {
+          fallbackCopyText(code);
+        });
+      } else {
+        fallbackCopyText(code);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement(`textarea`);
+      ta.value = text;
+      ta.setAttribute(`readonly`, ``);
+      ta.style.position = `absolute`;
+      ta.style.left = `-9999px`;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand(`copy`);
+        showCopyToast();
+      } catch (e) {
+        /* ignore copy failure */
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showCopyToast() {
+      const toast = document.getElementById(`copy-toast`);
+      if (!toast) return;
+      toast.classList.add(`visible`);
+      setTimeout(function() {
+        toast.classList.remove(`visible`);
+      }, 2200);
+    }
+
+    function downloadCurrentCode() {
+      const isCss = appState.rightTab === `css`;
+      const content = isCss ? generateStyleCss() : generateIndexHtml();
+      const filename = isCss ? `style.css` : `index.html`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+      }
+    }
+
+    function renderStepButtons() {
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById(`step-btn-` + i);
+        if (!btn) continue;
+        btn.classList.toggle(`active`, appState.currentStep === i);
+        btn.classList.toggle(`done`, appState.completedSteps.indexOf(i) !== -1);
+      }
+    }
+
+    function renderProgress() {
+      const count = appState.completedSteps.length;
+      const textEl = document.getElementById(`progress-text`);
+      const fillEl = document.getElementById(`progress-fill`);
+      if (textEl) textEl.textContent = count + ` / 5`;
+      if (fillEl) fillEl.style.width = Math.round((count / 5) * 100) + `%`;
+    }
+
+    function renderToolbarState() {
+      const badgesBtn = document.getElementById(`btn-badges`);
+      const deviceBtn = document.getElementById(`btn-device`);
+      const canvas = document.getElementById(`kp-canvas`);
+      const chrome = document.getElementById(`browser-chrome`);
+
+      if (badgesBtn) badgesBtn.classList.toggle(`active`, appState.showBadges);
+      if (deviceBtn) {
+        deviceBtn.classList.toggle(`active`, appState.mobileFrame);
+        deviceBtn.textContent = appState.mobileFrame ? `Широкий екран` : `Мобільний вигляд`;
+      }
+      if (canvas) canvas.classList.toggle(`show-badges`, appState.showBadges);
+      if (chrome) chrome.classList.toggle(`mobile-frame`, appState.mobileFrame);
+    }
+
+    function renderRightPaneVisibility() {
+      const tabPreview = document.getElementById(`tab-preview`);
+      const tabHtml = document.getElementById(`tab-html`);
+      const tabCss = document.getElementById(`tab-css`);
+      const stage = document.getElementById(`preview-stage`);
+      const codeStage = document.getElementById(`code-stage`);
+
+      if (tabPreview) tabPreview.classList.toggle(`active`, appState.rightTab === `preview`);
+      if (tabHtml) tabHtml.classList.toggle(`active`, appState.rightTab === `html`);
+      if (tabCss) tabCss.classList.toggle(`active`, appState.rightTab === `css`);
+
+      const isPreview = appState.rightTab === `preview`;
+      if (stage) stage.style.display = isPreview ? `flex` : `none`;
+      if (codeStage) codeStage.classList.toggle(`visible`, !isPreview);
+    }
+
+    function renderCodeView() {
+      const fnEl = document.getElementById(`code-filename`);
+      const outEl = document.getElementById(`code-output`);
+      if (!fnEl || !outEl) return;
+      if (appState.rightTab === `css`) {
+        fnEl.textContent = `style.css`;
+        outEl.textContent = generateStyleCss();
+      } else {
+        fnEl.textContent = `index.html`;
+        outEl.textContent = generateIndexHtml();
+      }
+    }
+
+    function renderPreview() {
+      const s = appState.site;
+      const pal = PALETTES[s.paletteId] || PALETTES.textbook;
+
+      const rootEl = document.documentElement;
+      rootEl.style.setProperty(`--kp-main-bg`, pal.mainBg);
+      rootEl.style.setProperty(`--kp-accent`, pal.accent);
+      rootEl.style.setProperty(`--kp-footer-bg`, pal.footerBg);
+      rootEl.style.setProperty(`--kp-footer-text-soft`, pal.footerSoft);
+      rootEl.style.setProperty(`--kp-font-heading`, `'` + s.headingFont + `', serif`);
+      rootEl.style.setProperty(`--kp-font-body`, `'` + s.bodyFont + `', sans-serif`);
+
+      for (let i = 1; i <= 4; i++) {
+        const w = document.getElementById(`wrap-sec-` + i);
+        if (w) w.classList.toggle(`is-focused`, appState.currentStep === i);
+      }
+
+      /* Section 1 */
+      const logoBox = document.getElementById(`kp-logo-box`);
+      if (logoBox) logoBox.innerHTML = getLogoSvg(s.logoId, s.logoWidth);
+      const mainTitle = document.getElementById(`kp-main-title`);
+      if (mainTitle) mainTitle.textContent = s.mainTitle;
+      const mainSub = document.getElementById(`kp-main-subtitle`);
+      if (mainSub) mainSub.textContent = s.mainSubtitle;
+      const mainBtn = document.getElementById(`kp-main-btn`);
+      if (mainBtn) {
+        mainBtn.textContent = s.mainBtnText;
+        mainBtn.style.borderRadius = s.mainBtnRadius + `px`;
+      }
+
+      /* Section 2 */
+      const imgWrap = document.getElementById(`kp-second-img-wrap`);
+      if (imgWrap) {
+        imgWrap.innerHTML = getLibrarySceneSvg(s.libraryScene);
+        imgWrap.style.border = s.aboutImgBorder + `px solid ` + pal.mainBg;
+        imgWrap.style.borderRadius = s.aboutImgRadius + `px`;
+      }
+      const aboutKicker = document.getElementById(`kp-about-kicker`);
+      if (aboutKicker) aboutKicker.textContent = s.aboutKicker;
+      const aboutTitle = document.getElementById(`kp-about-title`);
+      if (aboutTitle) aboutTitle.textContent = s.aboutTitle;
+      const aboutText = document.getElementById(`kp-about-text`);
+      if (aboutText) aboutText.textContent = s.aboutText;
+      const founderName = document.getElementById(`kp-founder-name`);
+      if (founderName) founderName.textContent = s.founderName;
+      const founderRole = document.getElementById(`kp-founder-role`);
+      if (founderRole) founderRole.textContent = s.founderRole;
+
+      /* Section 3 */
+      const booksKicker = document.getElementById(`kp-books-kicker`);
+      if (booksKicker) booksKicker.textContent = s.booksKicker;
+      const booksTitle = document.getElementById(`kp-books-title`);
+      if (booksTitle) booksTitle.textContent = s.booksTitle;
+      const booksGrid = document.getElementById(`kp-books-grid`);
+      if (booksGrid) {
+        booksGrid.innerHTML = s.books.map(function(book, idx) {
+          return `<div class="kp-book-card" onclick="selectStepAndBook(${idx})">
+            <div class="kp-book-img">${getBookCoverSvg(book, idx)}</div>
+            <h4 class="kp-book-title">${escapeHtml(book.title)}</h4>
+            <p class="kp-book-author">${escapeHtml(book.author)}</p>
+            <p class="kp-book-price">${escapeHtml(book.price)}</p>
+          </div>`;
+        }).join(``);
+      }
+
+      /* Section 4 */
+      const fKicker = document.getElementById(`kp-footer-kicker`);
+      if (fKicker) fKicker.textContent = s.footerKicker;
+      const fTitle = document.getElementById(`kp-footer-title`);
+      if (fTitle) fTitle.textContent = s.footerTitle;
+      const fLead = document.getElementById(`kp-footer-lead`);
+      if (fLead) fLead.textContent = s.footerLead;
+      const fPhone = document.getElementById(`kp-footer-phone-line`);
+      if (fPhone) fPhone.textContent = s.footerPhone;
+      const lblName = document.getElementById(`kp-lbl-name`);
+      if (lblName) lblName.textContent = s.labelName;
+      const lblEmail = document.getElementById(`kp-lbl-email`);
+      if (lblEmail) lblEmail.textContent = s.labelEmail;
+      const lblPhone = document.getElementById(`kp-lbl-phone`);
+      if (lblPhone) lblPhone.textContent = s.labelPhone;
+      const fBtn = document.getElementById(`kp-footer-btn`);
+      if (fBtn) fBtn.textContent = s.footerBtnText;
+    }
+
+    function selectStepAndBook(idx) {
+      appState.currentStep = 3;
+      appState.activeBookIdx = idx;
+      renderAll();
+      persistState();
+    }
+
+    function renderControls() {
+      const card = document.getElementById(`editor-card`);
+      const hint = document.getElementById(`hint-card`);
+      if (!card || !hint) return;
+
+      const step = appState.currentStep;
+      const s = appState.site;
+      const isDone = appState.completedSteps.indexOf(step) !== -1;
+
+      const footerNavHtml = `<div class="step-footer-nav">
+        <button type="button" class="btn ${isDone ? `btn-secondary` : `btn-primary`} btn-sm" onclick="toggleStepDone(${step})">
+          ${isDone ? `Етап виконано ✓` : `Позначити етап виконаним`}
+        </button>
+        <div class="step-nav-arrows">
+          ${step > 1 ? `<button type="button" class="btn btn-soft btn-sm" onclick="selectStep(${step - 1})">← Назад</button>` : ``}
+          ${step < 5 ? `<button type="button" class="btn btn-soft btn-sm" onclick="selectStep(${step + 1})">Далі →</button>` : ``}
+        </div>
+      </div>`;
+
+      if (step === 1) {
+        const logos = [
+          { id: `open-book`, name: `Розгорнута` },
+          { id: `stack`, name: `Стопка книг` },
+          { id: `sprout`, name: `Паросток` },
+          { id: `magic`, name: `Зірочки` }
+        ];
+        card.innerHTML = `
+          <div class="editor-card-header">
+            <div>
+              <h2 class="editor-heading">1. Головна секція</h2>
+              <p class="editor-sub">Блок &lt;main class="section-main"&gt;</p>
+            </div>
+            <span class="tag-chip">Етап 3.2</span>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Логотип бібліотеки <span class="tag-chip">.section-main-logo</span></span>
+            <div class="choice-grid">
+              ${logos.map(function(l) {
+                return `<button type="button" class="choice-btn ${s.logoId === l.id ? `active` : ``}" onclick="selectLogoOption('${l.id}')">${l.name}</button>`;
+              }).join(``)}
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="slider-logo-width" class="control-label">Ширина логотипу (px) <span class="tag-chip">width: ${s.logoWidth}px</span></label>
+            <div class="slider-pair">
+              <input type="range" id="slider-logo-width" class="studio-range" min="80" max="240" value="${s.logoWidth}" oninput="syncLogoWidthSlider(this.value)">
+              <input type="number" id="num-logo-width" class="studio-number" min="80" max="240" value="${s.logoWidth}" oninput="syncLogoWidthNumber(this.value)" aria-label="Ширина логотипу в пікселях">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="inp-main-title" class="control-label">Головний заголовок <span class="tag-chip">&lt;h1&gt;</span></label>
+            <input type="text" id="inp-main-title" class="studio-input" value="${escapeHtml(s.mainTitle)}" oninput="updateSiteField('mainTitle', this.value)">
+          </div>
+
+          <div class="control-group">
+            <label for="inp-main-sub" class="control-label">Підзаголовок <span class="tag-chip">&lt;h2&gt;</span></label>
+            <input type="text" id="inp-main-sub" class="studio-input" value="${escapeHtml(s.mainSubtitle)}" oninput="updateSiteField('mainSubtitle', this.value)">
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label for="inp-main-btn" class="control-label">Текст кнопки <span class="tag-chip">&lt;button&gt;</span></label>
+              <input type="text" id="inp-main-btn" class="studio-input" value="${escapeHtml(s.mainBtnText)}" oninput="updateSiteField('mainBtnText', this.value)">
+            </div>
+            <div class="control-group">
+              <label for="slider-btn-radius" class="control-label">Заокруглення <span class="tag-chip">border-radius</span></label>
+              <div class="slider-pair">
+                <input type="range" id="slider-btn-radius" class="studio-range" min="0" max="35" value="${s.mainBtnRadius}" oninput="syncBtnRadiusSlider(this.value)">
+                <input type="number" id="num-btn-radius" class="studio-number" min="0" max="35" value="${s.mainBtnRadius}" oninput="syncBtnRadiusNumber(this.value)" aria-label="Радіус кнопки">
+              </div>
+            </div>
+          </div>
+          ${footerNavHtml}
+        `;
+
+        hint.innerHTML = `
+          <div class="hint-header">
+            <h3 class="hint-title">Підказка: HTML та CSS головної секції</h3>
+          </div>
+          <ul class="hint-list">
+            <li>Усередині <code>&lt;main class="section-main"&gt;</code> розміщено 4 елементи: логотип, <code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code> та <code>&lt;button&gt;</code>.</li>
+            <li><code>display: flex; flex-direction: column; align-items: center;</code> вирівнює всі 4 елементи в один стовпчик по центру.</li>
+            <li>Для кнопки <code>.section-main-button</code> задай <code>border-radius: ${s.mainBtnRadius}px;</code>, <code>text-transform: uppercase;</code> і <code>cursor: pointer;</code>.</li>
+          </ul>
+          <pre class="mini-snippet">&lt;main class="section-main"&gt;
+  &lt;img class="section-main-logo" src="img/logo.png" alt="логотип"&gt;
+  &lt;h1 class="section-main-title"&gt;${escapeHtml(s.mainTitle)}&lt;/h1&gt;
+  &lt;h2 class="section-main-subtitle"&gt;${escapeHtml(s.mainSubtitle)}&lt;/h2&gt;
+  &lt;button class="section-main-button" type="button"&gt;${escapeHtml(s.mainBtnText)}&lt;/button&gt;
+&lt;/main&gt;</pre>
+        `;
+      } else if (step === 2) {
+        const scenes = [
+          { id: `shelves`, name: `Книжкові полиці` },
+          { id: `reading`, name: `Зала для читання` },
+          { id: `window`, name: `Затишне вікно` }
+        ];
+        card.innerHTML = `
+          <div class="editor-card-header">
+            <div>
+              <h2 class="editor-heading">2. Про нашу бібліотеку</h2>
+              <p class="editor-sub">Блок &lt;section class="second-section"&gt;</p>
+            </div>
+            <span class="tag-chip">Етап 3.2</span>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Ілюстрація бібліотеки <span class="tag-chip">.second-section-img</span></span>
+            <div class="choice-grid">
+              ${scenes.map(function(sc) {
+                return `<button type="button" class="choice-btn ${s.libraryScene === sc.id ? `active` : ``}" onclick="selectLibraryScene('${sc.id}')">${sc.name}</button>`;
+              }).join(``)}
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="slider-about-border" class="control-label">Товщина рамки фото (px) <span class="tag-chip">border: ${s.aboutImgBorder}px</span></label>
+            <div class="slider-pair">
+              <input type="range" id="slider-about-border" class="studio-range" min="0" max="14" value="${s.aboutImgBorder}" oninput="syncAboutBorderSlider(this.value)">
+              <input type="number" id="num-about-border" class="studio-number" min="0" max="14" value="${s.aboutImgBorder}" oninput="syncAboutBorderNumber(this.value)" aria-label="Товщина рамки">
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label for="inp-about-kicker" class="control-label">Надзаголовок <span class="tag-chip">.section-subtitle</span></label>
+              <input type="text" id="inp-about-kicker" class="studio-input" value="${escapeHtml(s.aboutKicker)}" oninput="updateSiteField('aboutKicker', this.value)">
+            </div>
+            <div class="control-group">
+              <label for="inp-about-title" class="control-label">Заголовок <span class="tag-chip">.section-title</span></label>
+              <input type="text" id="inp-about-title" class="studio-input" value="${escapeHtml(s.aboutTitle)}" oninput="updateSiteField('aboutTitle', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="inp-about-text" class="control-label">Текст про бібліотеку <span class="tag-chip">.second-section-text</span></label>
+            <textarea id="inp-about-text" class="studio-textarea" oninput="updateSiteField('aboutText', this.value)">${escapeHtml(s.aboutText)}</textarea>
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label for="inp-founder-name" class="control-label">Ім'я засновника <span class="tag-chip">&lt;span&gt;</span></label>
+              <input type="text" id="inp-founder-name" class="studio-input" value="${escapeHtml(s.founderName)}" oninput="updateSiteField('founderName', this.value)">
+            </div>
+            <div class="control-group">
+              <label for="inp-founder-role" class="control-label">Посада поруч <span class="tag-chip">.second-section-name</span></label>
+              <input type="text" id="inp-founder-role" class="studio-input" value="${escapeHtml(s.founderRole)}" oninput="updateSiteField('founderRole', this.value)">
+            </div>
+          </div>
+          ${footerNavHtml}
+        `;
+
+        hint.innerHTML = `
+          <div class="hint-header">
+            <h3 class="hint-title">Підказка: HTML та CSS другої секції</h3>
+          </div>
+          <ul class="hint-list">
+            <li>Контейнер <code>.second-section</code> ставить картинку та блок тексту <code>.second-section-info</code> поруч завдяки <code>display: flex; justify-content: space-between;</code>.</li>
+            <li>Рамка фото задається одним рядком: <code>border: ${s.aboutImgBorder}px solid #556b2f; border-radius: 20px;</code>.</li>
+            <li>Тег <code>&lt;span class="second-section-name2"&gt;</code> виділяє ім'я іншим кольором усередині одного абзацу <code>&lt;p&gt;</code>.</li>
+          </ul>
+          <pre class="mini-snippet">&lt;p class="second-section-name"&gt;
+  &lt;span class="second-section-name2"&gt;${escapeHtml(s.founderName)}&lt;/span&gt;${escapeHtml(s.founderRole)}
+&lt;/p&gt;</pre>
+        `;
+      } else if (step === 3) {
+        const idx = Math.min(appState.activeBookIdx, s.books.length - 1);
+        const book = s.books[idx];
+        const dotColors = [
+          { hex: `#556b2f`, cls: `dot-c1`, label: `Оливковий` },
+          { hex: `#7c52aa`, cls: `dot-c2`, label: `Фіолетовий` },
+          { hex: `#0077a8`, cls: `dot-c3`, label: `Синій` },
+          { hex: `#c25900`, cls: `dot-c4`, label: `Теракотовий` },
+          { hex: `#b8326a`, cls: `dot-c5`, label: `Малиновий` },
+          { hex: `#2f4f4f`, cls: `dot-c6`, label: `Сланцевий` }
+        ];
+        const icons = [
+          { id: `star`, name: `Зірка` },
+          { id: `compass`, name: `Компас` },
+          { id: `sparkles`, name: `Іскри` },
+          { id: `feather`, name: `Перо` }
+        ];
+        card.innerHTML = `
+          <div class="editor-card-header">
+            <div>
+              <h2 class="editor-heading">3. Рекомендовані книги</h2>
+              <p class="editor-sub">Блок &lt;section class="third-section"&gt;</p>
+            </div>
+            <span class="tag-chip">${s.books.length} картки</span>
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label for="inp-books-kicker" class="control-label">Надзаголовок <span class="tag-chip">.section-subtitle</span></label>
+              <input type="text" id="inp-books-kicker" class="studio-input" value="${escapeHtml(s.booksKicker)}" oninput="updateSiteField('booksKicker', this.value)">
+            </div>
+            <div class="control-group">
+              <label for="inp-books-title" class="control-label">Заголовок <span class="tag-chip">.section-title</span></label>
+              <input type="text" id="inp-books-title" class="studio-input" value="${escapeHtml(s.booksTitle)}" oninput="updateSiteField('booksTitle', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Обери картку для редагування <span class="tag-chip">.third-section-book</span></span>
+            <div class="book-tabs">
+              ${s.books.map(function(b, i) {
+                return `<button type="button" class="book-tab-btn ${i === idx ? `active` : ``}" onclick="selectBookTab(${i})">Книга ${i + 1}</button>`;
+              }).join(``)}
+              ${s.books.length < 6 ? `<button type="button" class="btn btn-soft btn-sm" onclick="addExtraBook()">+ Додати</button>` : ``}
+              ${s.books.length > 2 ? `<button type="button" class="btn btn-soft btn-sm" onclick="removeActiveBook()">Прибрати</button>` : ``}
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="inp-book-title" class="control-label">Назва книги #${idx + 1} <span class="tag-chip">&lt;h4 class="book-title"&gt;</span></label>
+            <input type="text" id="inp-book-title" class="studio-input" value="${escapeHtml(book.title)}" oninput="updateBookField(${idx}, 'title', this.value)">
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label for="inp-book-author" class="control-label">Автор <span class="tag-chip">.book-author</span></label>
+              <input type="text" id="inp-book-author" class="studio-input" value="${escapeHtml(book.author)}" oninput="updateBookField(${idx}, 'author', this.value)">
+            </div>
+            <div class="control-group">
+              <label for="inp-book-price" class="control-label">Ціна <span class="tag-chip">.book-price</span></label>
+              <input type="text" id="inp-book-price" class="studio-input" value="${escapeHtml(book.price)}" oninput="updateBookField(${idx}, 'price', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Колір обкладинки</span>
+            <div class="color-dots">
+              ${dotColors.map(function(dc) {
+                return `<button type="button" class="color-dot-btn ${dc.cls} ${book.color === dc.hex ? `active` : ``}" aria-label="${dc.label}" onclick="updateBookField(${idx}, 'color', '${dc.hex}')"></button>`;
+              }).join(``)}
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Емблема на обкладинці</span>
+            <div class="choice-grid">
+              ${icons.map(function(ic) {
+                return `<button type="button" class="choice-btn ${book.icon === ic.id ? `active` : ``}" onclick="updateBookField(${idx}, 'icon', '${ic.id}')">${ic.name}</button>`;
+              }).join(``)}
+            </div>
+          </div>
+          ${footerNavHtml}
+        `;
+
+        hint.innerHTML = `
+          <div class="hint-header">
+            <h3 class="hint-title">Підказка: Колекція карток книг</h3>
+          </div>
+          <ul class="hint-list">
+            <li>Контейнер <code>.third-section-books</code> має <code>flex-wrap: wrap;</code>, тому коли книг стає більше або екран вужчий, картки охайно переносяться на новий рядок.</li>
+            <li>Кожна картка <code>.third-section-book</code> містить <code>&lt;img class="book-img"&gt;</code>, <code>&lt;h4 class="book-title"&gt;</code> і два абзаци: автор та ціна.</li>
+            <li>Спробуй додати 5-ту або 6-ту книгу або увімкнути «Мобільний вигляд», щоб побачити <code>flex-wrap</code> у дії!</li>
+          </ul>
+          <pre class="mini-snippet">&lt;div class="third-section-book"&gt;
+  &lt;img src="img/book${idx + 1}.png" alt="${escapeHtml(book.title)}" class="book-img"&gt;
+  &lt;h4 class="book-title"&gt;${escapeHtml(book.title)}&lt;/h4&gt;
+  &lt;p class="book-author"&gt;${escapeHtml(book.author)}&lt;/p&gt;
+  &lt;p class="book-price"&gt;${escapeHtml(book.price)}&lt;/p&gt;
+&lt;/div&gt;</pre>
+        `;
+      } else if (step === 4) {
+        card.innerHTML = `
+          <div class="editor-card-header">
+            <div>
+              <h2 class="editor-heading">4. Футер та форма</h2>
+              <p class="editor-sub">Блок &lt;footer class="footer"&gt;</p>
+            </div>
+            <span class="tag-chip">Етап 3.2</span>
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label for="inp-f-kicker" class="control-label">Підпис зверху <span class="tag-chip">.section-subtitle</span></label>
+              <input type="text" id="inp-f-kicker" class="studio-input" value="${escapeHtml(s.footerKicker)}" oninput="updateSiteField('footerKicker', this.value)">
+            </div>
+            <div class="control-group">
+              <label for="inp-f-title" class="control-label">Заголовок <span class="tag-chip">.footer-title</span></label>
+              <input type="text" id="inp-f-title" class="studio-input" value="${escapeHtml(s.footerTitle)}" oninput="updateSiteField('footerTitle', this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="inp-f-lead" class="control-label">Перше речення (білий текст) <span class="tag-chip">.footer-text-main</span></label>
+            <textarea id="inp-f-lead" class="studio-textarea" oninput="updateSiteField('footerLead', this.value)">${escapeHtml(s.footerLead)}</textarea>
+          </div>
+
+          <div class="control-group">
+            <label for="inp-f-phone" class="control-label">Контакт після &lt;br&gt; <span class="tag-chip">.footer-text</span></label>
+            <input type="text" id="inp-f-phone" class="studio-input" value="${escapeHtml(s.footerPhone)}" oninput="updateSiteField('footerPhone', this.value)">
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label for="inp-lbl-name" class="control-label">Поле 1 <span class="tag-chip">type="text"</span></label>
+              <input type="text" id="inp-lbl-name" class="studio-input" value="${escapeHtml(s.labelName)}" oninput="updateSiteField('labelName', this.value)">
+            </div>
+            <div class="control-group">
+              <label for="inp-lbl-email" class="control-label">Поле 2 <span class="tag-chip">type="email"</span></label>
+              <input type="text" id="inp-lbl-email" class="studio-input" value="${escapeHtml(s.labelEmail)}" oninput="updateSiteField('labelEmail', this.value)">
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label for="inp-lbl-phone" class="control-label">Поле 3 <span class="tag-chip">type="tel"</span></label>
+              <input type="text" id="inp-lbl-phone" class="studio-input" value="${escapeHtml(s.labelPhone)}" oninput="updateSiteField('labelPhone', this.value)">
+            </div>
+            <div class="control-group">
+              <label for="inp-f-btn" class="control-label">Кнопка форми <span class="tag-chip">.footer-button</span></label>
+              <input type="text" id="inp-f-btn" class="studio-input" value="${escapeHtml(s.footerBtnText)}" oninput="updateSiteField('footerBtnText', this.value)">
+            </div>
+          </div>
+          ${footerNavHtml}
+        `;
+
+        hint.innerHTML = `
+          <div class="hint-header">
+            <h3 class="hint-title">Підказка: Форма підписки та контакти</h3>
+          </div>
+          <ul class="hint-list">
+            <li>У заголовку <code>class="section-title footer-title"</code> поєднані <strong>два класи</strong>: розмір береться з <code>.section-title</code>, а білий колір перевизначається через <code>.footer-title</code>.</li>
+            <li>Одинарний тег <code>&lt;br&gt;</code> переносить контактний телефон на новий рядок усередині одного абзацу.</li>
+            <li>Типи <code>type="email"</code> та <code>type="tel"</code> допомагають браузеру підказувати правильну клавіатуру на телефоні!</li>
+          </ul>
+          <pre class="mini-snippet">&lt;form action="" class="footer-form"&gt;
+  &lt;p class="form-title"&gt;${escapeHtml(s.labelName)}&lt;/p&gt;
+  &lt;input type="text" id="name" class="form-input"&gt;
+  &lt;button class="footer-button"&gt;${escapeHtml(s.footerBtnText)}&lt;/button&gt;
+&lt;/form&gt;</pre>
+        `;
+      } else {
+        /* Step 5: Colors, Fonts, Mini-Quiz */
+        const palKeys = Object.keys(PALETTES);
+        card.innerHTML = `
+          <div class="editor-card-header">
+            <div>
+              <h2 class="editor-heading">5. Стилі та міні-тест</h2>
+              <p class="editor-sub">Палітра, шрифти (Lora + Roboto) та перевірка знань</p>
+            </div>
+            <span class="tag-chip">Етап 4</span>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Кольорова схема сайту <span class="tag-chip">style.css</span></span>
+            <div class="palette-grid">
+              ${palKeys.map(function(k) {
+                const p = PALETTES[k];
+                return `<button type="button" class="choice-btn ${s.paletteId === k ? `active` : ``}" onclick="selectPalette('${k}')">
+                  <span class="swatch-row" aria-hidden="true">
+                    <span class="swatch-circle sw-${k}-1"></span>
+                    <span class="swatch-circle sw-${k}-2"></span>
+                    <span class="swatch-circle sw-${k}-3"></span>
+                  </span>
+                  <span>${p.name}</span>
+                </button>`;
+              }).join(``)}
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label for="sel-head-font" class="control-label">Шрифт заголовків <span class="tag-chip">Lora</span></label>
+              <select id="sel-head-font" class="studio-select" onchange="updateSiteField('headingFont', this.value)">
+                <option value="Lora" ${s.headingFont === `Lora` ? `selected` : ``}>Lora (зразок)</option>
+                <option value="Nunito" ${s.headingFont === `Nunito` ? `selected` : ``}>Nunito (округлий)</option>
+                <option value="Roboto" ${s.headingFont === `Roboto` ? `selected` : ``}>Roboto (суворий)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="sel-body-font" class="control-label">Шрифт тексту <span class="tag-chip">Roboto</span></label>
+              <select id="sel-body-font" class="studio-select" onchange="updateSiteField('bodyFont', this.value)">
+                <option value="Roboto" ${s.bodyFont === `Roboto` ? `selected` : ``}>Roboto (зразок)</option>
+                <option value="Nunito" ${s.bodyFont === `Nunito` ? `selected` : ``}>Nunito (дружній)</option>
+                <option value="Lora" ${s.bodyFont === `Lora` ? `selected` : ``}>Lora (книжковий)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Міні-вікторина з теми</span>
+            <div class="quiz-box">
+              ${QUIZ_DATA.map(function(item) {
+                const chosen = appState.quizAnswers[item.id];
+                const answered = chosen !== undefined;
+                return `<div class="quiz-q">
+                  <p class="quiz-q-title">${escapeHtml(item.q)}</p>
+                  <div class="quiz-opts">
+                    ${item.opts.map(function(optText, oIdx) {
+                      let cls = `quiz-opt`;
+                      if (answered) {
+                        if (oIdx === item.correct) cls += ` correct`;
+                        else if (oIdx === chosen) cls += ` wrong`;
+                      }
+                      return `<button type="button" class="${cls}" onclick="selectQuizOption('${item.id}', ${oIdx})">${escapeHtml(optText)}</button>`;
+                    }).join(``)}
+                  </div>
+                  ${answered ? `<p class="quiz-feedback">${chosen === item.correct ? `Чудово! ` : `Підказка: `}${escapeHtml(item.explain)}</p>` : ``}
+                </div>`;
+              }).join(``)}
+            </div>
+          </div>
+          ${footerNavHtml}
+        `;
+
+        hint.innerHTML = `
+          <div class="hint-header">
+            <h3 class="hint-title">Підказка: Етап 4–5. Тестування та код</h3>
+          </div>
+          <ul class="hint-list">
+            <li>Угорі праворуч відкрий вкладки <code>index.html</code> та <code>style.css</code>, щоб переглянути або завантажити готовий код твого проєкту!</li>
+            <li>Для палітри підручника у CSS використовується <code>#556b2f</code> (зелений), <code>#8fbc8f</code> (світло-зелений), <code>#2f4f4f</code> (футер), <code>#eaeaea</code> (фон). У живому перегляді для кнопок застосовано трохи темніший відтінок зеленого, щоб білий текст легко читався!</li>
+            <li>Перевір свій сайт у <strong>Мобільному вигляді</strong> та спробуй заповнити форму підписки у футері.</li>
+          </ul>
+        `;
+      }
+    }
+
+    function renderAll() {
+      renderStepButtons();
+      renderProgress();
+      renderToolbarState();
+      renderRightPaneVisibility();
+      renderPreview();
+      renderControls();
+      if (appState.rightTab !== `preview`) {
+        renderCodeView();
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && saved.site && Array.isArray(saved.site.books)) {
+            appState = Object.assign(createDefaultState(), saved);
+            appState.site = Object.assign(createDefaultState().site, saved.site);
+          }
+        }
+      } catch (err) {
+        /* fallback cleanly to default state */
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
